@@ -2,10 +2,11 @@ import platform
 import os
 
 def get_system_info():
+    cpus = os.cpu_count() or 1  # Fallback to 1 if cpu_count is undetermined
     return {
         "os": platform.system(),
         "release": platform.release(),
-        "cpus": os.cpu_count(),
+        "cpus": cpus,
     }
 
 if __name__ == "__main__":
